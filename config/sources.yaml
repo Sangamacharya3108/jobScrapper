@@ -1,0 +1,286 @@
+# ============================================================================
+# Job Intelligence Platform — Source Configuration
+# Scrapers read this file at runtime. Add new companies here without code
+# changes. All values are case-sensitive slugs / board IDs.
+# ============================================================================
+
+# ── Greenhouse boards ──────────────────────────────────────────────────────
+# AI / Research Labs
+greenhouse_boards:
+  # Global AI labs
+  - openai
+  - anthropic
+  - scaleai
+  - databricks
+  - huggingface
+  - mistral
+  - perplexity
+  - cohere
+  - adept
+  - inflection
+  - stability
+  - together-ai
+  - alephalpha
+  - xai          # xAI / Grok
+  # Indian AI / ML companies (Greenhouse)
+  - sarvam-ai
+  - krutrim
+  - haptik
+  - vernacular-ai
+  # Global tech / product
+  - stripe
+  - figma
+  - notion
+  - airbnb
+  - coinbase
+  - roblox
+  - reddit
+  - discord
+  - duolingo
+  - canva-2
+  - gusto
+  - lattice
+  - airtable
+  - mixpanel
+  # Remote-first
+  - zapier
+  - gitlab
+  - automattic
+  - doist
+  - remote          # remote.com
+
+# ── Lever companies ────────────────────────────────────────────────────────
+lever_companies:
+  # Global
+  - netflix
+  - palantir
+  - spotify
+  - atlassian
+  - canva
+  - lyft
+  - brex
+  - amplitude
+  - scale
+  - turing
+  - covariant
+  - recursionpharma
+  - samsara
+  # Remote-first
+  - close
+  - whereby
+  - instawork
+  # Indian unicorns / AI startups on Lever
+  - browserstack
+  - postman
+  - razorpay-2
+
+# ── Ashby orgs ────────────────────────────────────────────────────────────
+ashby_orgs:
+  - linear
+  - ramp
+  - vercel
+  - retool
+  - notion
+  - codeium
+  - cursor
+  - anysphere       # Cursor IDE parent
+  - supabase
+  - clerk
+  - resend
+  - cal             # cal.com
+  - infisical
+  - posthog
+  - langchain
+  - llamaindex
+  - weaviate
+  - qdrant
+  - chroma
+
+# ── SmartRecruiters companies ──────────────────────────────────────────────
+smartrecruiters_companies:
+  - visa
+  - bosch
+  - siemens
+  - continental
+  - sap
+  - ericsson
+  - deloitte
+  - kpmg
+
+# ── Workday sites ──────────────────────────────────────────────────────────
+workday_sites:
+  - name: NVIDIA
+    slug: nvidia
+    url: https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite
+
+  - name: Adobe
+    slug: adobe
+    url: https://adobe.wd5.myworkdayjobs.com/external_experienced
+
+  - name: Qualcomm
+    slug: qualcomm
+    url: https://qualcomm.wd5.myworkdayjobs.com/External
+
+  - name: Intel
+    slug: intel
+    url: https://intel.wd1.myworkdayjobs.com/External
+
+  - name: IBM
+    slug: ibm
+    url: https://ibm.wd3.myworkdayjobs.com/IBMExternalSite
+
+  - name: Cisco
+    slug: cisco
+    url: https://cisco.wd5.myworkdayjobs.com/External
+
+  - name: Oracle
+    slug: oracle
+    url: https://oracle.taleo.net/careersection/2/jobsearch.ftl
+
+  - name: Salesforce
+    slug: salesforce
+    url: https://salesforce.wd12.myworkdayjobs.com/External_Career_Site
+
+  - name: PayPal
+    slug: paypal
+    url: https://paypal.wd1.myworkdayjobs.com/jobs
+
+  - name: LinkedIn
+    slug: linkedin
+    url: https://linkedin.wd1.myworkdayjobs.com/Careers
+
+  - name: Uber
+    slug: uber
+    url: https://www.uber.com/global/en/careers/
+
+  - name: Samsung Semiconductor India
+    slug: samsung-india
+    url: https://samsung.wd3.myworkdayjobs.com/SSIR_Careers
+
+  - name: Micron India
+    slug: micron
+    url: https://micron.wd1.myworkdayjobs.com/External
+
+  - name: Accenture
+    slug: accenture
+    url: https://accenture.wd3.myworkdayjobs.com/Accenture_Careers
+
+  - name: Capgemini
+    slug: capgemini
+    url: https://capgemini.wd3.myworkdayjobs.com/Capgemini_Careers
+
+# ── BambooHR companies ────────────────────────────────────────────────────
+bamboohr_companies:
+  - name: Buffer
+    slug: buffer
+    url: https://buffer.bamboohr.com/careers
+
+  - name: Balsamiq
+    slug: balsamiq
+    url: https://balsamiq.bamboohr.com/careers
+
+# ── Custom company career pages (scraped directly) ─────────────────────────
+# Used by the ats_generic scraper
+custom_career_pages:
+  # Indian AI / ML startups
+  - name: Ola Krutrim
+    url: https://krutrim.com/careers
+    ats: custom
+
+  - name: Sarvam AI
+    url: https://sarvam.ai/careers
+    ats: custom
+
+  - name: Yellow.ai
+    url: https://yellow.ai/careers
+    ats: lever
+
+  - name: Uniphore
+    url: https://www.uniphore.com/careers
+    ats: greenhouse
+
+  - name: Observe.AI
+    url: https://www.observe.ai/careers
+    ats: greenhouse
+
+  - name: Locus
+    url: https://locus.sh/careers
+    ats: lever
+
+  - name: Mad Street Den (Vue.ai)
+    url: https://www.madstreetden.com/careers/
+    ats: custom
+
+  - name: Haptik
+    url: https://haptik.ai/careers
+    ats: greenhouse
+
+  - name: Fractal Analytics
+    url: https://fractal.ai/careers
+    ats: custom
+
+  - name: Tiger Analytics
+    url: https://www.tigeranalytics.com/careers/
+    ats: custom
+
+  - name: Sigmoid
+    url: https://sigmoid.com/careers/
+    ats: custom
+
+  - name: Saama Technologies
+    url: https://www.saama.com/careers/
+    ats: custom
+
+  # AI Research Labs (International)
+  - name: DeepMind
+    url: https://deepmind.google/careers/
+    ats: custom
+
+  - name: Meta AI
+    url: https://www.metacareers.com/
+    ats: custom
+
+  - name: Microsoft Research
+    url: https://careers.microsoft.com/us/en/search-results?keywords=research
+    ats: custom
+
+  - name: Google DeepMind India
+    url: https://careers.google.com/jobs/results/?location=India&q=machine+learning
+    ats: custom
+
+  - name: Apple ML Research
+    url: https://jobs.apple.com/en-us/search?search=machine+learning&sort=relevance
+    ats: custom
+
+  # Remote-first companies
+  - name: Weights & Biases
+    url: https://wandb.ai/site/careers
+    ats: greenhouse
+
+  - name: Hugging Face
+    url: https://apply.workable.com/huggingface/
+    ats: workable
+
+  - name: Replicate
+    url: https://replicate.com/careers
+    ats: ashby
+
+  - name: Together AI
+    url: https://www.together.ai/careers
+    ats: greenhouse
+
+  - name: Anyscale
+    url: https://www.anyscale.com/careers
+    ats: greenhouse
+
+  - name: Modal Labs
+    url: https://modal.com/careers
+    ats: ashby
+
+  - name: Comet ML
+    url: https://www.comet.com/site/careers/
+    ats: greenhouse
+
+  - name: Labelbox
+    url: https://labelbox.com/careers/
+    ats: greenhouse

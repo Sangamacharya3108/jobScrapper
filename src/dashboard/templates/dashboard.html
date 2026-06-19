@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Intelligence Platform</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="container">
+
+    <header>
+        <div class="header-top">
+            <div>
+                <h1>Job Intelligence Platform</h1>
+                <p class="subtitle">Verified sources · Official links only · Trust-scored results</p>
+            </div>
+            <div class="header-actions">
+                <button onclick="syncResumes()"      class="btn">Sync Resumes</button>
+                <button onclick="verifyPending()"    class="btn">Verify Pending</button>
+                <button onclick="runLinkHealthCheck()" class="btn">Health Check</button>
+                <button onclick="triggerCrawl()"     class="btn primary">Run Crawl</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ── Stats row ──────────────────────────────────────────────── -->
+    <section class="stats-grid">
+        <div class="stat-card">
+            <span class="stat-value" id="verified-jobs">—</span>
+            <span class="stat-label">Verified Jobs</span>
+        </div>
+        <div class="stat-card highlight trust-card-high">
+            <span class="stat-value" id="highly-trusted">—</span>
+            <span class="stat-label">Highly Trusted (95+)</span>
+        </div>
+        <div class="stat-card highlight trust-card-mid">
+            <span class="stat-value" id="trusted-jobs">—</span>
+            <span class="stat-label">Trusted (80+)</span>
+        </div>
+        <div class="stat-card">
+            <span class="stat-value" id="official-source">—</span>
+            <span class="stat-label">Official URL Found</span>
+        </div>
+        <div class="stat-card">
+            <span class="stat-value trust-avg" id="avg-trust">—</span>
+            <span class="stat-label">Avg Trust Score</span>
+        </div>
+        <div class="stat-card highlight">
+            <span class="stat-value" id="fresher-jobs">—</span>
+            <span class="stat-label">Fresher Friendly</span>
+        </div>
+        <div class="stat-card">
+            <span class="stat-value" id="high-match">—</span>
+            <span class="stat-label">High Match (75+)</span>
+        </div>
+        <div class="stat-card">
+            <span class="stat-value" id="internships">—</span>
+            <span class="stat-label">Internships</span>
+        </div>
+        <div class="stat-card">
+            <span class="stat-value" id="remote-jobs">—</span>
+            <span class="stat-label">Remote</span>
+        </div>
+        <div class="stat-card">
+            <span class="stat-value" id="visa-jobs">—</span>
+            <span class="stat-label">Visa Sponsorship</span>
+        </div>
+    </section>
+
+    <!-- ── Search bar ──────────────────────────────────────────────── -->
+    <section class="search-bar">
+        <input type="text" id="nl-search"
+               placeholder='e.g. "Fresher AI Engineer remote" · "ML internship Bangalore visa"' />
+        <label><input type="checkbox" id="india-first"> India-first</label>
+        <label><input type="checkbox" id="strict-search"> Strict (auth ≥80, verified only)</label>
+        <button onclick="runSearch()" class="btn primary">Search</button>
+    </section>
+
+    <!-- ── Main layout ─────────────────────────────────────────────── -->
+    <section class="layout-main">
+
+        <!-- Filter sidebar -->
+        <aside class="filter-panel panel">
+            <h2>Filters</h2>
+
+            <!-- Trust & verification -->
+            <h3>Trust &amp; Verification</h3>
+            <div id="trust-tier-filters" class="filter-group"></div>
+
+            <label class="check-row mt-sm">
+                <input type="checkbox" id="filter-official-only" onchange="loadJobs()">
+                Official URL confirmed only
+            </label>
+
+            <h3>Min Trust Score</h3>
+            <select id="filter-trust" onchange="loadJobs()">
+                <option value="">Any trust level</option>
+                <option value="60">60+ (Partial)</option>
+                <option value="80">80+ (Trusted)</option>
+                <option value="90">90+</option>
+                <option value="95">95+ (Highly Trusted)</option>
+            </select>
+
+            <!-- Freshness -->
+            <h3>Posting Freshness</h3>
+            <select id="filter-fresh" onchange="loadJobs()">
+                <option value="">Any age</option>
+                <option value="1">Last 24 hours</option>
+                <option value="7">Last 7 days</option>
+                <option value="30">Last 30 days</option>
+            </select>
+
+            <!-- Experience -->
+            <h3>Experience</h3>
+            <div class="filter-group" id="exp-filters"></div>
+            <label class="check-row">
+                <input type="checkbox" id="fresher-only" onchange="loadJobs()">
+                Fresher friendly only
+            </label>
+
+            <!-- Location -->
+            <h3>Location</h3>
+            <select id="filter-country" onchange="loadJobs()"><option value="">All countries</option></select>
+            <select id="filter-state"   onchange="loadJobs()"><option value="">All states</option></select>
+            <select id="filter-city"    onchange="loadJobs()"><option value="">All cities</option></select>
+
+            <!-- Work mode -->
+            <h3>Work Mode</h3>
+            <label class="check-row"><input type="checkbox" id="filter-remote"  onchange="loadJobs()"> Remote</label>
+            <label class="check-row"><input type="checkbox" id="filter-hybrid"  onchange="loadJobs()"> Hybrid</label>
+            <label class="check-row"><input type="checkbox" id="filter-onsite"  onchange="loadJobs()"> Onsite</label>
+
+            <!-- Visa & relocation -->
+            <h3>Visa &amp; Relocation</h3>
+            <label class="check-row"><input type="checkbox" id="filter-visa"          onchange="loadJobs()"> Visa sponsorship</label>
+            <label class="check-row"><input type="checkbox" id="filter-relocation"    onchange="loadJobs()"> Relocation support</label>
+            <label class="check-row"><input type="checkbox" id="filter-international" onchange="loadJobs()"> International accepted</label>
+
+            <!-- Match score -->
+            <h3>Match Score</h3>
+            <select id="filter-score" onchange="loadJobs()">
+                <option value="">All verified</option>
+                <option value="75">75+</option>
+                <option value="85">85+</option>
+                <option value="90">90+</option>
+            </select>
+
+            <!-- Source -->
+            <h3>Source</h3>
+            <select id="filter-source" onchange="loadJobs()"><option value="">All sources</option></select>
+
+            <div class="filter-actions">
+                <button onclick="loadJobs()"    class="btn">Apply Filters</button>
+                <button onclick="enrichJobs()"  class="btn">Enrich &amp; Rescore</button>
+            </div>
+        </aside>
+
+        <!-- Jobs panel -->
+        <main class="panel jobs-panel">
+            <div class="panel-header">
+                <h2>Verified Jobs <span id="job-count" class="muted"></span></h2>
+            </div>
+            <div id="jobs-list" class="jobs-list"></div>
+        </main>
+
+    </section>
+</div>
+<script src="/static/app.js"></script>
+</body>
+</html>

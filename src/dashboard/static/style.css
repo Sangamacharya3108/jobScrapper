@@ -1,0 +1,329 @@
+/* =====================================================================
+   Job Intelligence Platform — Styles
+   ===================================================================== */
+:root {
+    --bg:           #0f1419;
+    --surface:      #1a2332;
+    --border:       #2d3a4f;
+    --text:         #e7ecf3;
+    --muted:        #8b9cb3;
+    --accent:       #3b82f6;
+    --accent-hover: #2563eb;
+    --success:      #22c55e;
+    --warning:      #f59e0b;
+    --danger:       #ef4444;
+    --secondary:    #334155;
+
+    /* Trust palette */
+    --trust-high:   #22c55e;   /* ≥95  green */
+    --trust-mid:    #3b82f6;   /* ≥80  blue  */
+    --trust-low:    #f59e0b;   /* ≥60  amber */
+    --trust-none:   #64748b;   /* <60  grey  */
+}
+
+/* ── Reset ────────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    min-height: 100vh;
+}
+
+.container { max-width: 1440px; margin: 0 auto; padding: 1.75rem; }
+
+/* ── Header ───────────────────────────────────────────────────────── */
+header { margin-bottom: 1.75rem; }
+.header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+header h1   { font-size: 1.65rem; font-weight: 700; }
+.subtitle   { color: var(--muted); margin-top: 0.2rem; font-size: 0.875rem; }
+.header-actions { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+
+/* ── Stats ────────────────────────────────────────────────────────── */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 0.875rem;
+    margin-bottom: 1.75rem;
+}
+
+.stat-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.1rem 1rem;
+    text-align: center;
+}
+.stat-card.highlight      { border-color: var(--accent); }
+.stat-card.trust-card-high { border-color: var(--trust-high); }
+.stat-card.trust-card-mid  { border-color: var(--trust-mid);  }
+
+.stat-value {
+    display: block;
+    font-size: 1.85rem;
+    font-weight: 700;
+    color: var(--accent);
+}
+.stat-value.trust-avg { color: var(--trust-mid); }
+.stat-label {
+    display: block;
+    font-size: 0.75rem;
+    color: var(--muted);
+    margin-top: 0.2rem;
+}
+
+/* ── Search bar ───────────────────────────────────────────────────── */
+.search-bar {
+    display: flex;
+    gap: 0.75rem;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+}
+.search-bar input[type=text] {
+    flex: 1;
+    min-width: 300px;
+    padding: 0.65rem 1rem;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--surface);
+    color: var(--text);
+    font-size: 0.9rem;
+}
+.search-bar label { font-size: 0.85rem; color: var(--muted); }
+
+/* ── Layout ───────────────────────────────────────────────────────── */
+.layout-main {
+    display: grid;
+    grid-template-columns: 270px 1fr;
+    gap: 1.25rem;
+    align-items: start;
+}
+@media (max-width: 960px) { .layout-main { grid-template-columns: 1fr; } }
+
+.panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.25rem;
+}
+
+/* ── Filter panel ─────────────────────────────────────────────────── */
+.filter-panel h2 {
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    margin-bottom: 0.75rem;
+}
+.filter-panel h3 {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--muted);
+    margin: 1rem 0 0.4rem;
+}
+.filter-panel select {
+    width: 100%;
+    margin-bottom: 0.4rem;
+    padding: 0.38rem 0.5rem;
+    background: var(--bg);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-size: 0.83rem;
+}
+.check-row {
+    display: block;
+    font-size: 0.83rem;
+    margin: 0.2rem 0;
+    color: var(--muted);
+    cursor: pointer;
+}
+.check-row:hover { color: var(--text); }
+.mt-sm { margin-top: 0.5rem; }
+.filter-group { margin-bottom: 0.25rem; }
+.filter-actions {
+    margin-top: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+.trust-dot {
+    display: inline-block;
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    margin-right: 5px;
+    vertical-align: middle;
+}
+
+/* ── Jobs panel ───────────────────────────────────────────────────── */
+.panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+.panel-header h2 {
+    font-size: 0.95rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--muted);
+}
+
+/* ── Job card ─────────────────────────────────────────────────────── */
+.job-card {
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 1rem 1.1rem;
+    margin-bottom: 0.75rem;
+    transition: border-color 0.15s;
+}
+.job-card:hover { border-color: var(--accent); }
+.job-card.card-verified   { border-left: 3px solid var(--success); }
+.job-card.card-unverified { border-left: 3px solid var(--warning); opacity: 0.85; }
+
+.job-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+}
+.job-card-title-block { flex: 1; min-width: 0; }
+.job-title   { font-weight: 600; font-size: 1rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.job-company { color: var(--muted); font-size: 0.83rem; margin-top: 0.1rem; }
+.company-confirmed { color: var(--success); font-size: 0.75rem; margin-left: 3px; }
+.age-label   { margin-left: 6px; color: var(--muted); font-size: 0.75rem; }
+
+.job-card-badges { display: flex; gap: 0.4rem; align-items: flex-start; flex-shrink: 0; }
+
+/* ── Trust badge ──────────────────────────────────────────────────── */
+.trust-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 0.2rem 0.55rem;
+    border-radius: 20px;
+    white-space: nowrap;
+}
+.trust-badge.trust-high { background: rgba(34,197,94,0.12); color: var(--trust-high); border: 1px solid var(--trust-high); }
+.trust-badge.trust-mid  { background: rgba(59,130,246,0.12); color: var(--trust-mid);  border: 1px solid var(--trust-mid);  }
+.trust-badge.trust-low  { background: rgba(245,158,11,0.12); color: var(--trust-low);  border: 1px solid var(--trust-low);  }
+.trust-badge.trust-none { background: rgba(100,116,139,0.12); color: var(--trust-none); border: 1px solid var(--trust-none); }
+
+/* ── Tags ─────────────────────────────────────────────────────────── */
+.job-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-top: 0.6rem;
+}
+.tag {
+    font-size: 0.7rem;
+    padding: 0.15rem 0.5rem;
+    border-radius: 4px;
+    background: var(--bg);
+    color: var(--muted);
+    border: 1px solid transparent;
+}
+.tag.score-high    { color: var(--success); border-color: var(--success); }
+.tag.score-mid     { color: var(--warning); border-color: var(--warning); }
+.tag.match-badge   { font-size: 0.9rem; padding: 0.3rem 0.65rem; }
+.tag-green         { color: var(--success); border-color: var(--success); }
+.tag-blue          { color: var(--accent);  border-color: var(--accent);  }
+.tag-india         { color: #f97316; border-color: #f97316; }
+.tag-ats           { color: #a78bfa; border-color: #a78bfa; }
+.tag-verified      { color: var(--success); border-color: var(--success); background: rgba(34,197,94,0.08); }
+.tag-unverified    { color: var(--warning); border-color: var(--warning); background: rgba(245,158,11,0.08); }
+
+/* ── Job details row ──────────────────────────────────────────────── */
+.job-details {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    font-size: 0.78rem;
+    color: var(--muted);
+    margin: 0.5rem 0;
+}
+.trust-detail      { color: var(--trust-mid); }
+.official-confirmed { color: var(--trust-high); }
+
+/* ── Action buttons ───────────────────────────────────────────────── */
+.job-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-top: 0.75rem;
+    align-items: center;
+}
+
+.btn {
+    padding: 0.45rem 1rem;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--surface);
+    color: var(--text);
+    cursor: pointer;
+    font-size: 0.875rem;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    transition: background 0.12s, border-color 0.12s;
+}
+.btn:hover         { background: var(--border); }
+.btn:disabled      { opacity: 0.45; cursor: not-allowed; pointer-events: none; }
+.btn.primary       { background: var(--accent);    border-color: var(--accent); color: #fff; }
+.btn.primary:hover { background: var(--accent-hover); }
+.btn.secondary     { background: var(--secondary);  border-color: var(--border); }
+.btn.sm            { font-size: 0.75rem; padding: 0.28rem 0.65rem; }
+
+/* Official URL button variants */
+.btn-official {
+    background: rgba(34,197,94,0.12);
+    border-color: var(--trust-high);
+    color: var(--trust-high);
+    font-weight: 600;
+}
+.btn-official:hover { background: rgba(34,197,94,0.22); }
+
+.btn-official-fallback {
+    background: rgba(59,130,246,0.10);
+    border-color: var(--accent);
+    color: var(--accent);
+}
+.btn-official-fallback:hover { background: rgba(59,130,246,0.20); }
+
+.btn-unverified {
+    background: rgba(245,158,11,0.08);
+    border-color: var(--warning);
+    color: var(--warning);
+    cursor: default;
+    font-size: 0.75rem;
+    padding: 0.28rem 0.65rem;
+    border-radius: 6px;
+    display: inline-flex;
+    align-items: center;
+}
+
+/* ── Misc ─────────────────────────────────────────────────────────── */
+.empty  { color: var(--muted); font-style: italic; padding: 2.5rem; text-align: center; }
+.muted  { color: var(--muted); font-size: 0.85rem; }
+
+select, label { font-size: 0.875rem; color: var(--muted); }
+
+.status-submitted { color: var(--success); }
+.status-failed    { color: var(--danger); }
+.status-dry_run   { color: var(--warning); }

@@ -1,0 +1,48 @@
+.env
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# Data — contains PII and local DB, never commit
+data/browser_state.json
+data/screenshots/
+data/faiss/
+data/logs/
+data/jobscout.db
+data/jobscout.db-journal
+
+# Keep resume dir structure but ignore actual resume files
+data/resumes/*.pdf
+data/resumes/*.txt
+
+# Dev-time audit/diagnostic scripts — not part of the app
+audit*.py
+audit*.json
+check_imports.py
+run_check.bat
+run_check.ps1
+check_output.txt
+audit_probe_log.txt
+audit_log.txt
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Docker
+*.log
